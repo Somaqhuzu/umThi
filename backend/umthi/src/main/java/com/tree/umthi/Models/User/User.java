@@ -5,6 +5,8 @@ import java.util.Collection;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,10 +26,21 @@ public class User implements UserDetails {
     private String email;
     private String password;
 
+    public User(Long id,String name, String email){
+        this.name = name;
+        this.email = email;
+        this.password = "*";
+    }
+
+    public User() {
+        //TODO Auto-generated constructor stub
+    }
+
     public String getName(){return name;}
     public String getEmail(){return email;}
 
     @Override
+    @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getAuthorities'");
@@ -49,6 +62,10 @@ public class User implements UserDetails {
 
     public String toString(){
         return getName() + " " + getEmail();
+    }
+
+    public Long getID() {
+        return id;
     }
 
 }

@@ -22,7 +22,7 @@ public class SecurityConfig{
 		http
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/login","/register/**").permitAll()
-				.anyRequest().authenticated()
+				.anyRequest().permitAll()
                 
 			)
 			.csrf(csrf->csrf.ignoringRequestMatchers("/login","/register/**"));

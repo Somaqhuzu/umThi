@@ -35,7 +35,6 @@ public class RegistrationService {
 
     public boolean RegisterSeller(Seller user) throws Exception{
         if(this.user.findByEmail(user.getEmail()).size() > 0)throw new Exception("Email already exists on the system");
-        System.out.println(user);
         if(user.getStreet() == null || user.getSuburb() == null || user.getCity() == null)throw new Exception("Seller must have a complete address");
         try{
             String encodedPassword = encoder.encode(user.getPassword());

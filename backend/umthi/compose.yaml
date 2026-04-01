@@ -1,0 +1,21 @@
+services:
+  ollama:
+    image: 'ollama/ollama:latest'
+    ports:
+      - '11434'
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=umthi'
+      - 'POSTGRES_PASSWORD=12345678'
+      - 'POSTGRES_USER=umthi_admin'
+      - 'POSTGRES_HOST=127.0.0.1'
+    ports:
+      - '5432:5432'
+  rabbitmq:
+    image: 'rabbitmq:latest'
+    environment:
+      - 'RABBITMQ_DEFAULT_PASS=secret'
+      - 'RABBITMQ_DEFAULT_USER=myuser'
+    ports:
+      - '5672'

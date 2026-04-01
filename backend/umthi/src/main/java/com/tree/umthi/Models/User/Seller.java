@@ -7,20 +7,29 @@ import com.tree.umthi.Models.Products.Product;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Sellers")
 public class Seller extends User{
-    @OneToMany(mappedBy = "seller")
-    public List<Product> products;
 
     @Column(name = "contacts")
     String contacts;
 
+
     @Embedded
     public Address address;
+    
+    public Seller(Long id, String name, String email,String city,String suburb,String street) {
+        super(id, name, email);
+        address.city = city;
+        address.suburb = suburb;
+        address.street = street;
+    }
+
+    public Seller(){
+        super();
+    }
 
     public String getStreet() {
         return address.street;
@@ -46,5 +55,9 @@ public class Seller extends User{
     @Override
     public String toString(){
         return super.toString() + "\n" + getAddress();
+    }
+
+    public Long getID() {
+        return super.getID();
     }
 }

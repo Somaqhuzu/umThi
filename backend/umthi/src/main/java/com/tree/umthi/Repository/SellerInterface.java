@@ -6,5 +6,5 @@ import com.tree.umthi.Models.User.Seller;
 
 
 public interface SellerInterface extends JpaRepository<Seller, Long> {
-    
+    Seller findByName(String name);
 }

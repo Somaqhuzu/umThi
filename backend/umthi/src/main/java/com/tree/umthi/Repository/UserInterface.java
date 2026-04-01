@@ -11,6 +11,6 @@ import com.tree.umthi.Models.User.User;
 @Repository
 @Primary
 public interface UserInterface extends JpaRepository<User, Long> {
-    List<User> findByName(String name);
+    User findByName(String name);
     List<User> findByEmail(String email);
 }

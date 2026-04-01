@@ -1,0 +1,5 @@
+export const BASE_URL = "http://localhost:8080"
+export const login = BASE_URL + "/login"
+export const register = BASE_URL + "/register"
+export const search_product = BASE_URL + "/product"
+export const search_products = BASE_URL + "/products"
