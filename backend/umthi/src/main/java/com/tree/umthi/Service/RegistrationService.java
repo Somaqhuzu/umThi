@@ -20,30 +20,27 @@ public class RegistrationService {
         this.encoder = encoder;
     }
 
-    public boolean RegisterUser(User user) throws Exception{
+    public void RegisterUser(User user) throws Exception{
         if(this.user.findByEmail(user.getEmail()).size() > 0)throw new Exception("Email already exists on the system");
         try{
             String encodedPassword = encoder.encode(user.getPassword());
             user.setPassword(encodedPassword);
             this.user.save(user);
-            return true;
         }
         catch(Exception e){
-            return false;
+            throw new Exception("Internal Server Issues,Try again");
         }
     }
 
-    public boolean RegisterSeller(Seller user) throws Exception{
+    public void RegisterSeller(Seller user) throws Exception{
         if(this.user.findByEmail(user.getEmail()).size() > 0)throw new Exception("Email already exists on the system");
         if(user.getStreet() == null || user.getSuburb() == null || user.getCity() == null)throw new Exception("Seller must have a complete address");
         try{
             String encodedPassword = encoder.encode(user.getPassword());
             user.setPassword(encodedPassword);
             this.seller.save(user);
-            return true;
         }
         catch(Exception e){
-            return false;
         }
     }
 

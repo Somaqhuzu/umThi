@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tree.umthi.Models.Products.Product;
 import com.tree.umthi.Models.User.Seller;
 import com.tree.umthi.Models.User.User;
 import com.tree.umthi.Service.RegistrationService;
@@ -22,36 +23,24 @@ public class RegisterController {
     private RegistrationService reg;
     
     @PostMapping("/user")
-    public ResponseEntity<User> registerUser(@RequestBody User user){
-        HttpHeaders header = new HttpHeaders();
-        HttpStatus code;
+    public ResponseEntity<String> registerUser(@RequestBody User user){
+        HttpHeaders headers = new HttpHeaders();
+        assert( user.getEmail()!= null && user.getName()!= null && user.getPassword()!= null );
         try{
-            if(reg.RegisterUser(user)){
-                code = HttpStatus.CREATED;
-                return new ResponseEntity<>(code);
-                /*
-                    After succesful registration, the user will receive email to confirm the email address;
-                */   
-            }
+            reg.RegisterUser(user);
+        }catch(Exception e){
+            return new ResponseEntity<String>(e.getMessage(), HttpStatus.CONFLICT);
         }
-        catch(Exception e){
-            code = HttpStatus.NOT_ACCEPTABLE;
-            header.add("Error","USER EXIST");
-            return new ResponseEntity<>(header,code);
-            
-        }
-        code = HttpStatus.NO_CONTENT;
-        return new ResponseEntity<>(code);
+        return new ResponseEntity<String>(HttpStatus.ACCEPTED);
     }
 
     @PostMapping("/seller")
-    public String registerSeller(@RequestBody Seller user,@RequestHeader HttpHeaders header){
-        try{
-            if(reg.RegisterSeller(user)){
-            return "Seller: " + user.getName() + " registered succesfully";}
-            return "Seller: " + user.getCity() + " could not register succesfully";
-        }
-        catch(Exception e){return e.getMessage();
-        }
+    public ResponseEntity<String> registerSeller(@RequestBody Seller user,@RequestHeader HttpHeaders header){
+        throw new UnsupportedOperationException();
+    }
+
+    @PostMapping("/product")
+    public ResponseEntity<Product> registerProduct(@RequestBody Product details){
+        throw new UnsupportedOperationException();
     }
 }

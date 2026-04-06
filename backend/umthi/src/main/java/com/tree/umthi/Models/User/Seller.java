@@ -1,9 +1,5 @@
 package com.tree.umthi.Models.User;
 
-import java.util.List;
-
-import com.tree.umthi.Models.Products.Product;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -18,7 +14,7 @@ public class Seller extends User{
 
 
     @Embedded
-    public Address address;
+    private Address address;
     
     public Seller(Long id, String name, String email,String city,String suburb,String street) {
         super(id, name, email);

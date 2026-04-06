@@ -32,6 +32,12 @@ public class User implements UserDetails {
         this.password = "*";
     }
 
+    public User(String name,String email,String password){
+        this.name = name;
+        this.email = email;
+        this.password = password;
+    }
+
     public User() {
         //TODO Auto-generated constructor stub
     }

@@ -8,14 +8,13 @@ const router = createBrowserRouter([
   {
     path : "/",
     element : <Home/>,
-    loader : LoadProducts,
     children : [
-      {
-        path : "/product/:sellerId/:productName",
-        element : <ProductPage/>,
-        loader : LoadProduct
-      }
-    ]
+    {
+      path : "/products",
+      element : <ProductPage/>,
+      loader : LoadProducts
+    }
+  ]
   },
   
 ])

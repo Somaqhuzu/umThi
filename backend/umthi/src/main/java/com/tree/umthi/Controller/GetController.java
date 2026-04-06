@@ -2,7 +2,10 @@ package com.tree.umthi.Controller;
 
 import java.util.List;
 
+import org.apache.tomcat.util.http.parser.HttpParser;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.jackson.autoconfigure.JacksonProperties.Json;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -12,10 +15,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tree.umthi.Models.Products.Product;
+import com.tree.umthi.Models.User.Address;
+import com.tree.umthi.Models.User.Seller;
 import com.tree.umthi.Service.GetServices;
 
 @Controller
-@RestController
+@RestController("/search")
 @CrossOrigin
 public class GetController {
     /*
@@ -32,16 +37,45 @@ public class GetController {
         this.services = services;
         }
 
-    @GetMapping("/product")
-    public ResponseEntity<Product> getProductByNameAndSeller(@RequestParam("sellerId") String sellerId,@RequestParam("productName")String productName){
-        System.out.println(sellerId);
-        Product product = services.getProductDetails(productName, sellerId);
-        return new ResponseEntity<>(product,HttpStatusCode.valueOf(200));
-    }
-
     @GetMapping("/products")
-    public ResponseEntity<List<Product>> getProductsByDescription(){
-        List<Product> products = services.getAllProducts();
-        return new ResponseEntity<List<Product>>(products,HttpStatusCode.valueOf(200));
-    }
+    public ResponseEntity<List<Product>> getProductsByDescription(
+        @RequestParam("all")boolean all,
+        @RequestParam("name")String name,
+        @RequestParam("description") String[] desc,            
+        @RequestParam("address")Address address){
+            List<Product> products;
+            if(all){
+                products = services.getAllProducts();
+                if(products!=null)
+                    return new ResponseEntity<List<Product>>(products,HttpStatusCode.valueOf(200));
+            }
+            if(!name.equals("?")){
+                if(!desc.equals(new String[]{})){
+                    if(!(address.city.equals("") && address.suburb.equals("")&& address.street.equals(""))){
+
+                    }
+                    else{
+
+                    }
+                }
+                else{
+
+                }
+            }
+            else if(!desc.equals(new String[]{})){
+                    if(!(address.city.equals("") && address.suburb.equals("")&& address.street.equals(""))){
+
+                    }
+                }
+            else if(!(address.city.equals("") && address.suburb.equals("")&& address.street.equals(""))){
+                products = services.getByAddress(address);
+                new ResponseEntity<>(products,HttpStatus.OK);
+            }
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+
+        @GetMapping("/sellers")
+        public ResponseEntity<List<Seller>> getSeller(@RequestParam("username") String name, @RequestParam("address") Address address){
+            throw new UnsupportedOperationException();
+        }
 }

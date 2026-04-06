@@ -1,3 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* 1️⃣  Put custom rules inside a @layer block (so Tailwind can keep the order right) */
+@layer base {
+  :root {
+    /* 2️⃣  Use the proper CSS syntax – url(), not image() */
+    /* 3️⃣  Use a forward‑slash path (or an imported string) that the bundler can resolve */
+    background-image: url("/src/assets/logo.png");
+    /* optional: make the image cover the whole page */
+  }
+
+}
+
+
+/* ------------------------------------------------------------ */
+/* 4️⃣  If you prefer an *inline* Tailwind class, you can also do: */
+/* ------------------------------------------------------------ */
